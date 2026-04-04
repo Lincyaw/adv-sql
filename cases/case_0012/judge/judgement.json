@@ -1,0 +1,19 @@
+{
+  "canonical_predicted_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "canonical_truth_root_causes": [
+    "data_skew_hotspot"
+  ],
+  "case_id": "case_0012",
+  "diagnosis_pass": false,
+  "predicted_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "relevance": "unrelated",
+  "repair_pass": true,
+  "summary": "The degraded plan lost a selective access path and became much broader.",
+  "truth_root_causes": [
+    "data_skew_hotspot"
+  ]
+}

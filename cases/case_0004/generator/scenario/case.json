@@ -1,0 +1,7 @@
+{
+  "baseline_id": "job_imdb_pg",
+  "target_query_id": "q2a",
+  "expected_root_causes": [
+    "missing_keyword_lookup_index"
+  ]
+}

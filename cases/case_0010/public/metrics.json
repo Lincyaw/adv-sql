@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "explain": {
+      "output_sha256": "1083cd56f2cdaeacc152fcfeac161599dedb40fee431f252b311d914fbe892b3",
+      "wall_time_ms": 44.801
+    },
+    "explain_analyze": {
+      "execution_time_ms": 21.821,
+      "output_sha256": "752408c0c0135e002318542f7f873e648ec592083ca287862bdd1a9c47fee23f",
+      "planning_time_ms": 1.339,
+      "wall_time_ms": 66.863
+    }
+  },
+  "degraded": {
+    "explain": {
+      "output_sha256": "01b6c30f1328d6f4a5efc325fb76e6cb27a0ab189c8fd2d85aab1bbf9746226a",
+      "wall_time_ms": 44.405
+    },
+    "explain_analyze": {
+      "execution_time_ms": 35.223,
+      "output_sha256": "f65cde99d278b22dd2c762be25f25bb0592ba479fb4a6cece3d55e0ff7d44d55",
+      "planning_time_ms": 1.718,
+      "wall_time_ms": 81.839
+    }
+  }
+}

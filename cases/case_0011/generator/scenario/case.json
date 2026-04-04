@@ -1,0 +1,15 @@
+{
+  "atom": "non_sargable_predicate",
+  "baseline_id": "tpch_sf0_1_pg",
+  "case_id": "case_0011",
+  "description": "Pure query rewrite of TPC-H Q6: cast l_shipdate to timestamp in the filter so the healthy lineitem date index is no longer sargable.",
+  "engine": "postgresql",
+  "expected_root_causes": [
+    "non_sargable_predicate"
+  ],
+  "kind": "pure",
+  "target_query_id": "q6_discounted_revenue",
+  "target_root_causes": [
+    "non_sargable_predicate"
+  ]
+}

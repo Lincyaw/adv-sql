@@ -1,0 +1,52 @@
+=== BASELINE EXPLAIN ANALYZE ===
+                                                                                                                              QUERY PLAN                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=14990.47..14990.48 rows=1 width=32) (actual time=11.823..11.824 rows=1 loops=1)
+   Output: sum((l_extendedprice * l_discount))
+   Buffers: shared hit=6979
+   ->  Bitmap Heap Scan on public.lineitem  (cost=2937.55..14931.70 rows=11754 width=12) (actual time=4.248..10.550 rows=11890 loops=1)
+         Output: l_orderkey, l_partkey, l_suppkey, l_linenumber, l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate, l_commitdate, l_receiptdate, l_shipinstruct, l_shipmode, l_comment
+         Recheck Cond: ((lineitem.l_shipdate >= '1996-01-01'::date) AND (lineitem.l_shipdate < '1997-01-01 00:00:00'::timestamp without time zone) AND (lineitem.l_discount >= 0.07) AND (lineitem.l_discount <= 0.09) AND (lineitem.l_quantity < '25'::numeric))
+         Heap Blocks: exact=6629
+         Buffers: shared hit=6979
+         ->  Bitmap Index Scan on idx_lineitem_shipdate_discount_quantity  (cost=0.00..2934.61 rows=11754 width=0) (actual time=3.776..3.776 rows=11890 loops=1)
+               Index Cond: ((lineitem.l_shipdate >= '1996-01-01'::date) AND (lineitem.l_shipdate < '1997-01-01 00:00:00'::timestamp without time zone) AND (lineitem.l_discount >= 0.07) AND (lineitem.l_discount <= 0.09) AND (lineitem.l_quantity < '25'::numeric))
+               Buffers: shared hit=350
+ Planning:
+   Buffers: shared hit=141
+ Planning Time: 1.401 ms
+ Execution Time: 11.902 ms
+(15 rows)
+
+=== DEGRADED EXPLAIN ANALYZE ===
+                                                                                                                                                                              QUERY PLAN                                                                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=19170.60..19170.61 rows=1 width=32) (actual time=28.916..32.293 rows=1 loops=1)
+   Output: sum((l_extendedprice * l_discount))
+   Buffers: shared hit=7280 read=4008 written=78
+   ->  Gather  (cost=19170.38..19170.59 rows=2 width=32) (actual time=28.832..32.281 rows=3 loops=1)
+         Output: (PARTIAL sum((l_extendedprice * l_discount)))
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=7280 read=4008 written=78
+         ->  Partial Aggregate  (cost=18170.38..18170.39 rows=1 width=32) (actual time=26.007..26.008 rows=1 loops=3)
+               Output: PARTIAL sum((l_extendedprice * l_discount))
+               Buffers: shared hit=7280 read=4008 written=78
+               Worker 0:  actual time=25.532..25.533 rows=1 loops=1
+                 Buffers: shared hit=2542 read=1366 written=32
+               Worker 1:  actual time=23.960..23.961 rows=1 loops=1
+                 Buffers: shared hit=2093 read=1128 written=14
+               ->  Parallel Seq Scan on public.lineitem  (cost=0.00..18169.55 rows=165 width=12) (actual time=0.015..25.464 rows=3963 loops=3)
+                     Output: l_orderkey, l_partkey, l_suppkey, l_linenumber, l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate, l_commitdate, l_receiptdate, l_shipinstruct, l_shipmode, l_comment
+                     Filter: ((lineitem.l_discount >= 0.07) AND (lineitem.l_discount <= 0.09) AND (lineitem.l_quantity < '25'::numeric) AND ((lineitem.l_shipdate)::timestamp without time zone >= '1996-01-01 00:00:00'::timestamp without time zone) AND ((lineitem.l_shipdate)::timestamp without time zone < '1997-01-01 00:00:00'::timestamp without time zone))
+                     Rows Removed by Filter: 196227
+                     Buffers: shared hit=7280 read=4008 written=78
+                     Worker 0:  actual time=0.015..25.000 rows=4150 loops=1
+                       Buffers: shared hit=2542 read=1366 written=32
+                     Worker 1:  actual time=0.014..23.444 rows=3433 loops=1
+                       Buffers: shared hit=2093 read=1128 written=14
+ Planning:
+   Buffers: shared hit=124
+ Planning Time: 0.933 ms
+ Execution Time: 32.370 ms
+(28 rows)

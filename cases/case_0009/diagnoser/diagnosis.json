@@ -1,0 +1,10 @@
+{
+  "root_causes": [
+    "implicit_timestamp_cast_on_shipdate"
+  ],
+  "summary": "The degraded plan casts `lineitem.l_shipdate` to timestamp in the filter, which prevents use of `idx_lineitem_shipdate_discount_quantity` and forces a parallel sequential scan.",
+  "repair": {
+    "strategy": "rewrite_query",
+    "details": "Keep the `l_shipdate` comparison date-typed so the shipdate predicate stays indexable."
+  }
+}

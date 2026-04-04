@@ -1,0 +1,37 @@
+{
+  "notes": "Selected template_non_sargable_q6 from case_0009 for baseline tpch_sf0_1_pg because it increases estimated user impact to 0.50 while lowering estimated diagnosis accuracy to 0.55.",
+  "proposal": {
+    "atom": "non_sargable_predicate",
+    "autoresearch_source_case_id": "case_0009",
+    "autoresearch_template_id": "template_non_sargable_q6",
+    "baseline_id": "tpch_sf0_1_pg",
+    "case_id": "case_0009",
+    "estimated_accuracy_prior": 0.55,
+    "estimated_impact_prior": 0.5,
+    "expected_effect": "The lineitem date filter becomes an expression on l_shipdate, so the planner should fall back to scanning far more rows before applying the remaining discount and quantity predicates.",
+    "mutation_type": "query_only",
+    "summary": "Rewrite the TPC-H Q6 shipdate range as a casted timestamp comparison so PostgreSQL cannot use the baseline shipdate prefix of the composite index.",
+    "target_query_id": "q6_discounted_revenue"
+  },
+  "references": [
+    {
+      "body": "# Notes\n\nThis case is a pure `non_sargable_predicate` rewrite of TPC-H Q6.\n\nThe baseline workload is the standard discounted-revenue query over `lineitem`.\nThe healthy baseline index includes `l_shipdate` as the leading column, which\nsupports the original date range predicate. By casting `l_shipdate` to\n`timestamp` in the `WHERE` clause, the query now filters on an expression of the\ncolumn instead of the raw indexed column, so PostgreSQL would need an\nexpression index to recover the same access path.\n\nThe rewrite keeps the query semantics intact because `l_shipdate` is a `date`\ncolumn and the comparison boundaries are aligned to midnight timestamps.\n\nSources:\n- TPC-H v2.18.0 standard specification, Query 6 functional definition: https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-h_v2.18.0.pdf\n- PostgreSQL documentation, \"Indexes on Expressions\": https://www.postgresql.org/docs/15/indexes-expressional.html",
+      "title": "q6_non_sargable_predicate"
+    }
+  ],
+  "scenario": {
+    "case": {
+      "atom": "non_sargable_predicate",
+      "description": "Pure query rewrite of TPC-H Q6: cast l_shipdate to timestamp in the filter so the healthy lineitem date index is no longer sargable.",
+      "expected_root_causes": [
+        "non_sargable_predicate"
+      ],
+      "kind": "pure",
+      "target_query_id": "q6_discounted_revenue",
+      "target_root_causes": [
+        "non_sargable_predicate"
+      ]
+    },
+    "workload_sql": "select\n    sum(l_extendedprice * l_discount) as revenue\nfrom\n    lineitem\nwhere\n    l_shipdate::timestamp >= timestamp '1996-01-01 00:00:00'\n    and l_shipdate::timestamp < timestamp '1997-01-01 00:00:00'\n    and l_discount between 0.08 - 0.01 and 0.08 + 0.01\n    and l_quantity < 25;"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "applied_steps": [
+    {
+      "file": "generator/scenario/mutate.sql",
+      "output_sha256": "3c2d538383a8865a0e330f2172412e6d3e8d977c3db502c3a7b596504d76b02a",
+      "step": "mutate.sql"
+    }
+  ],
+  "baseline_id": "tpch_sf0_1_pg",
+  "baseline_init_sql": null,
+  "baseline_prepare_python": "prepare.py",
+  "baseline_query_reference_path": "queries/q6.sql",
+  "case_id": "case_0007",
+  "created_at": "2026-04-03T13:34:05.262346+00:00",
+  "database_name": "slowq_case_0007_7e6db97b",
+  "evidence_paths": {
+    "evidence": "public/evidence.json",
+    "explain": "public/explain.txt",
+    "explain_analyze": "public/explain_analyze.txt",
+    "metrics": "public/metrics.json"
+  },
+  "source_database": "slowq_case_0007_7e6db97b",
+  "status": "completed",
+  "target_query_id": "q6_discounted_revenue",
+  "target_query_path": "generator/scenario/workload.sql",
+  "truth_sources": {
+    "case": "generator/scenario/case.json",
+    "proposal": "generator/proposal.json"
+  }
+}

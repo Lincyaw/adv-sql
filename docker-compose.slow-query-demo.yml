@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: adv-sql-demo-pg
+    environment:
+      POSTGRES_USER: advsql
+      POSTGRES_PASSWORD: advsql
+      POSTGRES_DB: advsql_demo
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advsql -d advsql_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    tmpfs:
+      - /var/lib/postgresql/data

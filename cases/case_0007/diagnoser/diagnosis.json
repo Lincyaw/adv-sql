@@ -1,0 +1,18 @@
+{
+  "case_id": "case_0007",
+  "baseline_id": "tpch_sf0_1_pg",
+  "engine": "postgresql",
+  "target_query_id": "q6_discounted_revenue",
+  "symptom": "The q6 predicate regressed from 11,890 qualifying rows to 311,890, so the same bitmap heap scan now touches 11,801 heap blocks and runtime rose from 13.508 ms to 75.943 ms.",
+  "root_cause": "The public.lineitem data distribution changed so the q6 filter became far less selective; the existing composite index is still used, but it no longer narrows the scan enough.",
+  "evidence": [
+    "Baseline EXPLAIN ANALYZE: Bitmap Heap Scan on public.lineitem, 11,890 rows, 6,629 heap blocks, 13.508 ms.",
+    "Degraded EXPLAIN ANALYZE: Bitmap Heap Scan on public.lineitem, 311,890 rows, 11,801 heap blocks, 75.943 ms.",
+    "Both plans use idx_lineitem_shipdate_discount_quantity with the same shipdate, discount, and quantity predicates."
+  ],
+  "repair": {
+    "type": "schema",
+    "summary": "Add a covering partial index tailored to the q6 predicate so PostgreSQL can answer the aggregate with an index-only path instead of a bitmap heap scan.",
+    "sql_file": "fix.sql"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "case_0008",
+  "baseline_id": "tpch_sf0_1_pg",
+  "target_query_id": "q3_shipping_priority",
+  "atom": "data_skew_hotspot",
+  "mutation_type": "data_only",
+  "summary": "Skew the customer segment distribution so HOUSEHOLD becomes the dominant hotspot slice for TPC-H Q3.",
+  "expected_effect": "The fixed Q3 customer filter stops being selective, so the query has to join and aggregate a much larger orders and lineitem slice."
+}

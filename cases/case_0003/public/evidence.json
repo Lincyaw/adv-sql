@@ -1,0 +1,44 @@
+{
+  "artifacts": {
+    "explain": "public/explain.txt",
+    "explain_analyze": "public/explain_analyze.txt",
+    "metrics": "public/metrics.json"
+  },
+  "baseline_id": "tpch_sf0_1_pg",
+  "baseline_query_reference_path": "queries/q6.sql",
+  "case_id": "case_0003",
+  "database_name": "slowq_case_0003_08ae3199",
+  "engine": "postgresql",
+  "metrics": {
+    "baseline": {
+      "explain": {
+        "output_sha256": "02dd806447bef7d9cc557c102831f62a04ab43c7fc2a0e66cf93637c942df74e",
+        "wall_time_ms": 39.658
+      },
+      "explain_analyze": {
+        "execution_time_ms": 13.677,
+        "output_sha256": "f6d62d3f7fee439ee4d44f1de5f6c24d37fa641de4ef0bb9867d5be3809eb7fb",
+        "planning_time_ms": 0.909,
+        "wall_time_ms": 50.707
+      }
+    },
+    "degraded": {
+      "explain": {
+        "output_sha256": "9b812ced9ce495d5723b222b2360014c1dcd1327fe54b1d9f59609802dfc6704",
+        "wall_time_ms": 37.26
+      },
+      "explain_analyze": {
+        "execution_time_ms": 23.374,
+        "output_sha256": "dac7f59236de5c7cc8a49d76b36bd53e69bd6682d0b29b625d1ded74bc119ca1",
+        "planning_time_ms": 0.47,
+        "wall_time_ms": 50.748
+      }
+    }
+  },
+  "target_query_id": "q6_discounted_revenue",
+  "target_query_path": "generator/scenario/workload.sql",
+  "truth_sources": {
+    "case": "generator/scenario/case.json",
+    "proposal": "generator/proposal.json"
+  }
+}

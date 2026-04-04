@@ -1,0 +1,21 @@
+{
+  "canonical_predicted_root_causes": [
+    "data_skew_hotspot",
+    "join_plan_regression"
+  ],
+  "canonical_truth_root_causes": [
+    "data_skew_hotspot"
+  ],
+  "case_id": "case_0008",
+  "diagnosis_pass": true,
+  "predicted_root_causes": [
+    "data_skew_hotspot",
+    "join_plan_regression"
+  ],
+  "relevance": "family_match",
+  "repair_pass": true,
+  "summary": "The HOUSEHOLD segment became much denser, so PostgreSQL switched from the selective nested-loop/index path to a broader hash-join plus seq-scan plan and the Q3 query slowed down.",
+  "truth_root_causes": [
+    "data_skew_hotspot"
+  ]
+}

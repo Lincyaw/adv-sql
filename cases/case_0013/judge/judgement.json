@@ -1,0 +1,19 @@
+{
+  "canonical_predicted_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "canonical_truth_root_causes": [
+    "stale_statistics"
+  ],
+  "case_id": "case_0013",
+  "diagnosis_pass": false,
+  "predicted_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "relevance": "unrelated",
+  "repair_pass": true,
+  "summary": "The predicate is broader than expected and the current access path no longer narrows it enough.",
+  "truth_root_causes": [
+    "stale_statistics"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "root_causes": [
+    "data_skew_hotspot",
+    "join_plan_regression"
+  ],
+  "summary": "The HOUSEHOLD segment became much denser, so PostgreSQL switched from the selective nested-loop/index path to a broader hash-join plus seq-scan plan and the Q3 query slowed down.",
+  "repair": {
+    "kind": "schema",
+    "description": "Add covering join indexes so the selective Q3 access path remains cheap even when the customer segment is skewed."
+  }
+}

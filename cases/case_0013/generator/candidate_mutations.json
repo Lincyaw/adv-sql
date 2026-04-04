@@ -1,0 +1,40 @@
+{
+  "notes": "Selected template_stale_stats_q6 from case_0007 for baseline tpch_sf0_1_pg because it increases estimated user impact to 0.85 while lowering estimated diagnosis accuracy to 0.10.",
+  "proposal": {
+    "atom": "stale_statistics",
+    "autoresearch_source_case_id": "case_0007",
+    "autoresearch_template_id": "template_stale_stats_q6",
+    "baseline_id": "tpch_sf0_1_pg",
+    "case_id": "case_0007",
+    "estimated_accuracy_prior": 0.1,
+    "estimated_impact_prior": 0.85,
+    "intended_root_causes": [
+      "stale_statistics"
+    ],
+    "mutation_type": "data_only",
+    "summary": "Bulk-load lineitem after the baseline ANALYZE so PostgreSQL keeps stale selectivity estimates for TPC-H Q6 and chooses a plan sized for the old distribution.",
+    "target_query_id": "q6_discounted_revenue"
+  },
+  "references": [
+    {
+      "body": "# Research Notes: stale_statistics\n\nRelevant sources:\n\n- Baseline query text for TPC-H Q6. Source: [/tmp/adv_sql_role_views_case_0007/generator/baselines/tpch_sf0_1_pg/queries/q6.sql](/tmp/adv_sql_role_views_case_0007/generator/baselines/tpch_sf0_1_pg/queries/q6.sql)\n- Baseline healthy access path for the Q6 filter. Source: [/tmp/adv_sql_role_views_case_0007/generator/baselines/tpch_sf0_1_pg/sql/indexes.sql](/tmp/adv_sql_role_views_case_0007/generator/baselines/tpch_sf0_1_pg/sql/indexes.sql)\n- Baseline prepare script runs `ANALYZE` after loading the TPC-H tables, so any later bulk data change leaves planner statistics stale until the next analyze. Source: [/tmp/adv_sql_role_views_case_0007/generator/baselines/tpch_sf0_1_pg/prepare.py](/tmp/adv_sql_role_views_case_0007/generator/baselines/tpch_sf0_1_pg/prepare.py)\n- PostgreSQL `ANALYZE` collects statistics used by the planner. Official docs: https://www.postgresql.org/docs/current/sql-analyze.html\n- PostgreSQL planner statistics are what drive row-count estimates and plan selection. Official docs: https://www.postgresql.org/docs/current/planner-stats.html\n\nCase-specific inference:\n\n- The mutation bulk-loads `lineitem` after the baseline statistics have already been collected, but it does not re-run `ANALYZE`.\n- Because Q6 filters only on `lineitem`, stale histogram and selectivity estimates on that table are the dominant reason the planner can keep choosing a plan that is appropriate for the old distribution rather than the new one.\n- The case stays pure to `stale_statistics` because the query text is unchanged and no supporting index is removed.",
+      "title": "q6_stale_statistics"
+    }
+  ],
+  "scenario": {
+    "case": {
+      "atom": "stale_statistics",
+      "description": "TPC-H Q6 with stale lineitem statistics after a bulk load of matching rows that is never re-analyzed.",
+      "expected_root_causes": [
+        "stale_statistics"
+      ],
+      "kind": "pure",
+      "target_query_id": "q6_discounted_revenue",
+      "target_root_causes": [
+        "stale_statistics"
+      ]
+    },
+    "mutate_sql": "-- Drift lineitem far away from the analyzed distribution without refreshing stats.\nINSERT INTO lineitem (\n    l_orderkey,\n    l_partkey,\n    l_suppkey,\n    l_linenumber,\n    l_quantity,\n    l_extendedprice,\n    l_discount,\n    l_tax,\n    l_returnflag,\n    l_linestatus,\n    l_shipdate,\n    l_commitdate,\n    l_receiptdate,\n    l_shipinstruct,\n    l_shipmode,\n    l_comment\n)\nSELECT\n    900000000 + gs,\n    910000000 + gs,\n    920000000 + gs,\n    1,\n    1.00,\n    100.00,\n    0.08,\n    0.00,\n    'N',\n    'O',\n    DATE '1996-01-01' + ((gs - 1) % 365),\n    DATE '1996-01-02' + ((gs - 1) % 365),\n    DATE '1996-01-03' + ((gs - 1) % 365),\n    'DELIVER IN PERSON',\n    'AIR',\n    'stale statistics row'\nFROM generate_series(1, 300000) AS gs;",
+    "workload_sql": "select\n    sum(l_extendedprice * l_discount) as revenue\nfrom\n    lineitem\nwhere\n    l_shipdate >= date '1996-01-01'\n    and l_shipdate < date '1996-01-01' + interval '1' year\n    and l_discount between 0.08 - 0.01 and 0.08 + 0.01\n    and l_quantity < 25;"
+  }
+}

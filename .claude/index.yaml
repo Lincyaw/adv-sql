@@ -1,1 +1,39 @@
 concepts:
+  codex-migration:
+    description: "Codex-first workflow migration for repository-local skills, commands, roles, and helper scripts."
+    design: "designs/codex-migration.md"
+    related_concepts: []
+    plans:
+      - "plans/2026-04-03-codex-migration.md"
+    tasks:
+      - "tasks/2026-04-03-codex-migration-scaffold.md"
+      - "tasks/2026-04-03-codex-migration-skills.md"
+      - "tasks/2026-04-03-codex-migration-commands-and-roles.md"
+      - "tasks/2026-04-03-codex-migration-scripts-and-docs.md"
+      - "tasks/2026-04-03-codex-migration-verify.md"
+  slow-query-adversarial-benchmark:
+    description: "Adversarial benchmark framework for slow-query root-cause diagnosis and repair using causal ground truth."
+    design: "designs/slow-query-adversarial-benchmark.md"
+    related_concepts: ["slow-query-autoresearch-loop"]
+    plans:
+      - "plans/2026-04-03-slow-query-demo-v0.md"
+    tasks:
+      - "tasks/2026-04-03-slow-query-demo-contract.md"
+      - "tasks/2026-04-03-slow-query-demo-run-and-verify.md"
+      - "tasks/2026-04-03-slow-query-demo-baseline-and-materialization.md"
+      - "tasks/2026-04-03-slow-query-demo-agent-prompts.md"
+      - "tasks/2026-04-03-slow-query-demo-end-to-end.md"
+  slow-query-autoresearch-loop:
+    description: "Repository-local autonomous loop for generating, diagnosing, judging, and valuing slow-query benchmark cases."
+    design: "designs/slow-query-autoresearch-loop.md"
+    related_concepts: ["slow-query-adversarial-benchmark"]
+    plans:
+      - "plans/2026-04-03-slow-query-autoresearch-loop.md"
+      - "plans/2026-04-04-slow-query-cli-agent-adapters.md"
+    tasks:
+      - "tasks/2026-04-03-autoresearch-loop-memory-and-value.md"
+      - "tasks/2026-04-03-autoresearch-loop-local-agents.md"
+      - "tasks/2026-04-03-autoresearch-loop-runner-and-reporting.md"
+      - "tasks/2026-04-04-cli-agent-provider-and-prompts.md"
+      - "tasks/2026-04-04-cli-agent-loop-integration.md"
+      - "tasks/2026-04-04-cli-agent-strict-fail-fast-contract.md"

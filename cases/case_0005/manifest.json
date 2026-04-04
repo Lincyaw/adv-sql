@@ -1,0 +1,6 @@
+{
+  "case_id": "case_0005",
+  "baseline_id": "pg_demo_01",
+  "engine": "postgresql",
+  "status": "materialized"
+}

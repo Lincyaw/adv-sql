@@ -1,0 +1,11 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "case_id": "case_0007",
+  "target_query_id": "q6_discounted_revenue",
+  "atom": "stale_statistics",
+  "intended_root_causes": [
+    "stale_statistics"
+  ],
+  "mutation_type": "data_only",
+  "summary": "Bulk-load lineitem after the baseline ANALYZE so PostgreSQL keeps stale selectivity estimates for TPC-H Q6 and chooses a plan sized for the old distribution."
+}

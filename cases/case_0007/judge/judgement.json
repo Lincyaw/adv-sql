@@ -1,0 +1,19 @@
+{
+  "canonical_predicted_root_causes": [
+    "the_public_lineitem_data_distribution_changed_so_the_q6_filter_became_far_less_selective_the_existing_composite_index_is_still_used_but_it_no_longer_narrows_the_scan_enough"
+  ],
+  "canonical_truth_root_causes": [
+    "stale_statistics"
+  ],
+  "case_id": "case_0007",
+  "diagnosis_pass": true,
+  "predicted_root_causes": [
+    "the_public_lineitem_data_distribution_changed_so_the_q6_filter_became_far_less_selective_the_existing_composite_index_is_still_used_but_it_no_longer_narrows_the_scan_enough"
+  ],
+  "relevance": "mechanism_related",
+  "repair_pass": true,
+  "summary": "The public.lineitem data distribution changed so the q6 filter became far less selective; the existing composite index is still used, but it no longer narrows the scan enough. The q6 predicate regressed from 11,890 qualifying rows to 311,890, so the same bitmap heap scan now touches 11,801 heap blocks and runtime rose from 13.508 ms to 75.943 ms.",
+  "truth_root_causes": [
+    "stale_statistics"
+  ]
+}

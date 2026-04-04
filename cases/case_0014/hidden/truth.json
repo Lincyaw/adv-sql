@@ -1,0 +1,9 @@
+{
+  "root_causes": [
+    "stale_statistics"
+  ],
+  "sources": {
+    "case": "generator/scenario/case.json",
+    "proposal": "generator/proposal.json"
+  }
+}

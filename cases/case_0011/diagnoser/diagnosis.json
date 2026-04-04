@@ -1,0 +1,12 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "case_id": "case_0011",
+  "engine": "postgresql",
+  "repair": {
+    "details": "Keep the shipdate predicate date-typed so the healthy composite index remains sargable.",
+    "strategy": "rewrite_query"
+  },
+  "root_cause": "The degraded plan casts l_shipdate to timestamp, so the shipdate predicate is no longer indexable.",
+  "summary": "The degraded plan casts l_shipdate to timestamp, so the shipdate predicate is no longer indexable and PostgreSQL falls back to a parallel sequential scan.",
+  "target_query_id": "q6_discounted_revenue"
+}

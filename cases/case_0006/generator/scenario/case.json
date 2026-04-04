@@ -1,0 +1,13 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "case_id": "case_0006",
+  "description": "TPC-H Q3 with one supporting composite lineitem index removed.",
+  "engine": "postgresql",
+  "expected_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "target_query_id": "q3_shipping_priority",
+  "target_root_causes": [
+    "missing_suitable_composite_index"
+  ]
+}

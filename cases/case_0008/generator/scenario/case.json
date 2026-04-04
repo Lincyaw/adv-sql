@@ -1,0 +1,15 @@
+{
+  "case_id": "case_0008",
+  "baseline_id": "tpch_sf0_1_pg",
+  "engine": "postgresql",
+  "target_query_id": "q3_shipping_priority",
+  "expected_root_causes": [
+    "data_skew_hotspot"
+  ],
+  "target_root_causes": [
+    "data_skew_hotspot"
+  ],
+  "atom": "data_skew_hotspot",
+  "kind": "pure",
+  "description": "Pure data-skew case: HOUSEHOLD becomes the dominant customer segment, turning the fixed TPC-H Q3 slice into a hotspot."
+}

@@ -1,0 +1,12 @@
+{
+  "baseline_id": "pg_demo_01",
+  "description": "Orders workload baseline with a healthy composite index for customer-history lookups.",
+  "engine": "postgresql",
+  "init_sql": "init.sql",
+  "queries": {
+    "q_orders_by_customer": {
+      "path": "queries/q_orders_by_customer.sql",
+      "description": "Recent orders for a single customer ordered by newest first."
+    }
+  }
+}

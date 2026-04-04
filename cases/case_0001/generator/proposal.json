@@ -1,0 +1,6 @@
+{
+  "intended_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "Drop the healthy customer-history index so the recent-orders query degrades into a broader scan and sort."
+}

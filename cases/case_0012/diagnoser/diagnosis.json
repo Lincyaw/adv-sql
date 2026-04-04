@@ -1,0 +1,10 @@
+{
+  "repair": {
+    "description": "Restore the selective access path.",
+    "kind": "schema"
+  },
+  "root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "The degraded plan lost a selective access path and became much broader."
+}

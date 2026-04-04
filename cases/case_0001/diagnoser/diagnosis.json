@@ -1,0 +1,7 @@
+{
+  "root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "The query lost the supporting composite index on (customer_id, created_at DESC), so PostgreSQL fell back to a sequential scan and explicit sort.",
+  "fix_sql": "diagnoser/fix.sql"
+}

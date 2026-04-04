@@ -1,0 +1,6 @@
+# Research Notes
+
+- Baseline query: `q3_shipping_priority` is the TPC-H Q3 shipping-priority revenue query with fixed literals. Source: [/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/queries/q3.sql](/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/queries/q3.sql)
+- Healthy baseline indexes include three composite access paths relevant to Q3: `customer(c_mktsegment, c_custkey)`, `orders(o_custkey, o_orderdate, o_orderkey)`, and `lineitem(l_orderkey, l_shipdate)`. Source: [/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/sql/indexes.sql](/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/sql/indexes.sql)
+- The chosen pure atom is `missing_suitable_composite_index`, so the mutation should remove only one supporting composite path and leave query semantics unchanged. Source: [/tmp/adv_sql_role_views_case_0006/generator/knowledge/generator/atomic_root_causes.md](/tmp/adv_sql_role_views_case_0006/generator/knowledge/generator/atomic_root_causes.md)
+- The most direct single-path loss is `idx_lineitem_orderkey_shipdate`, which covers the join key and the shipdate predicate together. Dropping it should force a weaker lineitem access strategy while preserving the SQL result.

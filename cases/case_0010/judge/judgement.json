@@ -1,0 +1,19 @@
+{
+  "canonical_predicted_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "canonical_truth_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "case_id": "case_0010",
+  "diagnosis_pass": true,
+  "predicted_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "relevance": "family_match",
+  "repair_pass": true,
+  "summary": "The supporting lineitem orderkey and shipdate access path is missing, so PostgreSQL falls back to a scan-heavy join path.",
+  "truth_root_causes": [
+    "missing_suitable_composite_index"
+  ]
+}

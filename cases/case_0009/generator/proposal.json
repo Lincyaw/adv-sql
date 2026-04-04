@@ -1,0 +1,9 @@
+{
+  "case_id": "case_0009",
+  "baseline_id": "tpch_sf0_1_pg",
+  "target_query_id": "q6_discounted_revenue",
+  "atom": "non_sargable_predicate",
+  "mutation_type": "query_only",
+  "summary": "Rewrite the TPC-H Q6 shipdate range as a casted timestamp comparison so PostgreSQL cannot use the baseline shipdate prefix of the composite index.",
+  "expected_effect": "The lineitem date filter becomes an expression on l_shipdate, so the planner should fall back to scanning far more rows before applying the remaining discount and quantity predicates."
+}

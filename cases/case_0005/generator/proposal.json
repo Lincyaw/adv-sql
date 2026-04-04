@@ -1,0 +1,9 @@
+{
+  "case_id": "case_0005",
+  "baseline_id": "pg_demo_01",
+  "query_family": "q_orders_by_customer",
+  "atom": "non_sargable_predicate",
+  "mutation_type": "query_only",
+  "summary": "Rewrite the customer filter into a semantics-preserving cast on the indexed column so PostgreSQL cannot use the baseline composite index.",
+  "expected_effect": "The filter on customer_id is no longer indexable, so the planner should scan many more orders before applying the LIMIT."
+}

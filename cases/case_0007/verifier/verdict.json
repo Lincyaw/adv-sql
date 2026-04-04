@@ -1,0 +1,23 @@
+{
+  "case_id": "case_0007",
+  "fix_applied": true,
+  "fix_query_used": false,
+  "latency_improved": true,
+  "overall_pass": true,
+  "post_latency_ms": 20.348,
+  "post_result_sha256": "a97ddfbf7826490839e3016ada386c307d4869771b4d38ee85e08e34b9cbf485",
+  "pre_latency_ms": 49.222,
+  "pre_result_sha256": "a97ddfbf7826490839e3016ada386c307d4869771b4d38ee85e08e34b9cbf485",
+  "predicted_root_causes": [
+    "the_public.lineitem_data_distribution_changed_so_the_q6_filter_became_far_less_selective;_the_existing_composite_index_is_still_used,_but_it_no_longer_narrows_the_scan_enough."
+  ],
+  "repair_pass": true,
+  "root_cause_scored": false,
+  "semantic_equivalent": true,
+  "source_database": "slowq_case_0007_7e6db97b",
+  "speedup_ratio": 2.419009,
+  "truth_root_causes": [
+    "stale_statistics"
+  ],
+  "verify_database": "slow_query_verify_case_0007_3debf09f6d"
+}

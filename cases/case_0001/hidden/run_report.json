@@ -1,0 +1,30 @@
+{
+  "applied_steps": [
+    {
+      "file": "generator/scenario/mutate.sql",
+      "output_sha256": "a49371531d6bd617095029b438c8e23aa929b9e4ed8b0d6f235922eca373643b",
+      "step": "mutate.sql"
+    }
+  ],
+  "baseline_id": "pg_demo_01",
+  "baseline_init_sql": "init.sql",
+  "baseline_prepare_python": null,
+  "baseline_query_reference_path": "queries/q_orders_by_customer.sql",
+  "case_id": "case_0001",
+  "created_at": "2026-04-03T15:21:14.213790+00:00",
+  "database_name": "slowq_case_0001_fcadd482",
+  "evidence_paths": {
+    "evidence": "public/evidence.json",
+    "explain": "public/explain.txt",
+    "explain_analyze": "public/explain_analyze.txt",
+    "metrics": "public/metrics.json"
+  },
+  "source_database": "slowq_case_0001_fcadd482",
+  "status": "completed",
+  "target_query_id": "q_orders_by_customer",
+  "target_query_path": "generator/scenario/workload.sql",
+  "truth_sources": {
+    "case": "generator/scenario/case.json",
+    "proposal": "generator/proposal.json"
+  }
+}

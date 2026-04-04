@@ -1,0 +1,7 @@
+{
+  "baseline_id": "pg_demo_01",
+  "target_query_id": "q_orders_by_customer",
+  "expected_root_causes": [
+    "missing_suitable_composite_index"
+  ]
+}

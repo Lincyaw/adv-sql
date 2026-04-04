@@ -1,0 +1,10 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "case_id": "case_0006",
+  "expected_behavior": "Preserve TPC-H Q3 semantics while slowing the query by removing one supporting composite join/access path.",
+  "intended_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "mutation_strategy": "Drop the lineitem composite index that supports the orderkey join plus shipdate filter.",
+  "target_query_id": "q3_shipping_priority"
+}

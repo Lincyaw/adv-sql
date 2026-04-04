@@ -1,0 +1,6 @@
+{
+  "intended_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "Drop the healthy TPC-H Q6 lineitem composite index so the query keeps the same semantics but loses the selective access path on shipdate, discount, and quantity."
+}

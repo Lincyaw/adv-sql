@@ -1,0 +1,7 @@
+{
+  "root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "TPC-H Q6 lost the selective lineitem composite index on shipdate, discount, and quantity. The degraded plan fell back from a bitmap index scan on idx_lineitem_shipdate_discount_quantity to a parallel sequential scan, which indicates the query is missing the intended composite access path.",
+  "fix_sql": "diagnoser/fix.sql"
+}

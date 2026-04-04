@@ -1,0 +1,23 @@
+{
+  "case_id": "case_0012",
+  "fix_applied": true,
+  "fix_query_used": false,
+  "latency_improved": true,
+  "overall_pass": true,
+  "post_latency_ms": 77.253,
+  "post_result_sha256": "867b43568b114c1d1b224bbee7577f57f79cdbea07cf6dad0b959ac21fa0ed12",
+  "pre_latency_ms": 90.368,
+  "pre_result_sha256": "867b43568b114c1d1b224bbee7577f57f79cdbea07cf6dad0b959ac21fa0ed12",
+  "predicted_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "repair_pass": true,
+  "root_cause_scored": false,
+  "semantic_equivalent": true,
+  "source_database": "slowq_case_0012_cce52f76",
+  "speedup_ratio": 1.169767,
+  "truth_root_causes": [
+    "data_skew_hotspot"
+  ],
+  "verify_database": "slow_query_verify_case_0012_67933ef9f5"
+}

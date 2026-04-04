@@ -1,0 +1,18 @@
+{
+  "baseline_id": "job_imdb_pg",
+  "description": "Join Order Benchmark baseline on PostgreSQL using the IMDb-derived JOB schema, imported CSV dumps, and the benchmark's secondary indexes.",
+  "engine": "postgresql",
+  "prepare_python": "prepare.py",
+  "benchmark_family": "JOB",
+  "dataset": "IMDb",
+  "queries": {
+    "q1a": {
+      "path": "queries/1a.sql",
+      "description": "JOB query 1a from the public query pack."
+    },
+    "q2a": {
+      "path": "queries/2a.sql",
+      "description": "JOB query 2a from the public query pack."
+    }
+  }
+}

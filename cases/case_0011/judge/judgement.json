@@ -1,0 +1,19 @@
+{
+  "canonical_predicted_root_causes": [
+    "the_degraded_plan_casts_l_shipdate_to_timestamp_so_the_shipdate_predicate_is_no_longer_indexable"
+  ],
+  "canonical_truth_root_causes": [
+    "non_sargable_predicate"
+  ],
+  "case_id": "case_0011",
+  "diagnosis_pass": true,
+  "predicted_root_causes": [
+    "the_degraded_plan_casts_l_shipdate_to_timestamp_so_the_shipdate_predicate_is_no_longer_indexable"
+  ],
+  "relevance": "mechanism_related",
+  "repair_pass": true,
+  "summary": "The degraded plan casts l_shipdate to timestamp, so the shipdate predicate is no longer indexable and PostgreSQL falls back to a parallel sequential scan. The degraded plan casts l_shipdate to timestamp, so the shipdate predicate is no longer indexable.",
+  "truth_root_causes": [
+    "non_sargable_predicate"
+  ]
+}

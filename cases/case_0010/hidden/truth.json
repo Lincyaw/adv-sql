@@ -1,0 +1,9 @@
+{
+  "root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "sources": {
+    "case": "generator/scenario/case.json",
+    "proposal": "generator/proposal.json"
+  }
+}

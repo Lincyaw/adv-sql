@@ -1,0 +1,10 @@
+{
+  "repair": {
+    "description": "Add a Q6-specific covering access path and refresh the table metadata.",
+    "kind": "schema"
+  },
+  "root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "The predicate is broader than expected and the current access path no longer narrows it enough."
+}

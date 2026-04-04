@@ -1,0 +1,9 @@
+{
+  "root_causes": [
+    "data_skew_hotspot"
+  ],
+  "sources": {
+    "case": "generator/scenario/case.json",
+    "proposal": "generator/proposal.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "case_0011",
+  "fix_applied": false,
+  "fix_query_used": true,
+  "latency_improved": true,
+  "overall_pass": true,
+  "post_latency_ms": 14.164,
+  "post_result_sha256": "8d28a51694f650bb7a5bd5368ebb49838c4faae62f2f0a9f5ea6be283e398fc1",
+  "pre_latency_ms": 31.043,
+  "pre_result_sha256": "8d28a51694f650bb7a5bd5368ebb49838c4faae62f2f0a9f5ea6be283e398fc1",
+  "predicted_root_causes": [
+    "the_degraded_plan_casts_l_shipdate_to_timestamp,_so_the_shipdate_predicate_is_no_longer_indexable."
+  ],
+  "repair_pass": true,
+  "root_cause_scored": false,
+  "semantic_equivalent": true,
+  "source_database": "slowq_case_0011_8e75a310",
+  "speedup_ratio": 2.191683,
+  "truth_root_causes": [
+    "non_sargable_predicate"
+  ],
+  "verify_database": "slow_query_verify_case_0011_d88fabd0d2"
+}

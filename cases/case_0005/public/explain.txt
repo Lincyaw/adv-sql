@@ -1,0 +1,27 @@
+=== BASELINE EXPLAIN ===
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Limit  (cost=149.86..149.98 rows=50 width=34)
+   Output: id, customer_id, created_at, status, total_cents
+   ->  Sort  (cost=149.86..149.98 rows=50 width=34)
+         Output: id, customer_id, created_at, status, total_cents
+         Sort Key: orders.created_at DESC
+         ->  Bitmap Heap Scan on public.orders  (cost=4.68..148.45 rows=50 width=34)
+               Output: id, customer_id, created_at, status, total_cents
+               Recheck Cond: (orders.customer_id = 42)
+               ->  Bitmap Index Scan on idx_orders_customer_created_at  (cost=0.00..4.67 rows=50 width=0)
+                     Index Cond: (orders.customer_id = 42)
+(10 rows)
+
+=== DEGRADED EXPLAIN ===
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Limit  (cost=1300.30..1300.43 rows=50 width=34)
+   Output: id, customer_id, created_at, status, total_cents
+   ->  Sort  (cost=1300.30..1300.93 rows=250 width=34)
+         Output: id, customer_id, created_at, status, total_cents
+         Sort Key: orders.created_at DESC
+         ->  Seq Scan on public.orders  (cost=0.00..1292.00 rows=250 width=34)
+               Output: id, customer_id, created_at, status, total_cents
+               Filter: ((orders.customer_id)::text = '42'::text)
+(8 rows)

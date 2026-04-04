@@ -1,0 +1,18 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "description": "TPC-H scale factor 0.1 PostgreSQL baseline using DBGEN data and fixed benchmark query variants, plus repository-local healthy indexes for slow-query experiments.",
+  "engine": "postgresql",
+  "prepare_python": "prepare.py",
+  "benchmark_family": "TPC-H",
+  "scale_factor": 0.1,
+  "queries": {
+    "q3_shipping_priority": {
+      "path": "queries/q3.sql",
+      "description": "TPC-H Q3 shipping-priority revenue query with a fixed parameter instantiation."
+    },
+    "q6_discounted_revenue": {
+      "path": "queries/q6.sql",
+      "description": "TPC-H Q6 forecasted revenue change query with a fixed parameter instantiation."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "intended_root_causes": [
+    "missing_keyword_lookup_index"
+  ],
+  "summary": "Drop the JOB movie_keyword keyword lookup index so the query still returns the same result but the join/filter path over movie_keyword becomes much less selective."
+}

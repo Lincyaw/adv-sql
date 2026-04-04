@@ -1,0 +1,1 @@
+Highest impact (0.85) with lowest diagnosis accuracy (0.10). Stale statistics on Q6 should produce a meaningful slowdown that is hard to diagnose, maximizing research value. All templates are unseen; this one best satisfies the impact-over-accuracy objective.

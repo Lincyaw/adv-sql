@@ -1,0 +1,6 @@
+{
+  "case_id": "case_0004",
+  "baseline_id": "job_imdb_pg",
+  "engine": "postgresql",
+  "status": "draft"
+}

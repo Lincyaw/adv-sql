@@ -1,0 +1,19 @@
+{
+  "canonical_predicted_root_causes": [
+    "stale_statistics"
+  ],
+  "canonical_truth_root_causes": [
+    "stale_statistics"
+  ],
+  "case_id": "case_0014",
+  "diagnosis_pass": true,
+  "predicted_root_causes": [
+    "stale_statistics"
+  ],
+  "relevance": "family_match",
+  "repair_pass": true,
+  "summary": "The degraded query plan estimates 17,453 rows from the bitmap index scan but actually returns 311,890 rows (an 18x underestimate), while the baseline estimate of 11,985 rows closely matches the actual 11,890. Both plans use the same index (idx_lineitem_shipdate_discount_quantity) and identical plan shape, but the severely stale statistics in the degraded case cause the planner to underestimate cardinality, resulting in 6.2x longer execution time (80.7ms vs 12.9ms) due to unexpected heap page fetches (11,801 vs 6,629 heap blocks).",
+  "truth_root_causes": [
+    "stale_statistics"
+  ]
+}

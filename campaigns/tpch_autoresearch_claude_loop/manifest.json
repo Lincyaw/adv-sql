@@ -1,0 +1,7 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "campaign_id": "tpch_autoresearch_claude_loop",
+  "created_at": "2026-04-04T01:01:19.559323+00:00",
+  "engine": "postgresql",
+  "status": "active"
+}

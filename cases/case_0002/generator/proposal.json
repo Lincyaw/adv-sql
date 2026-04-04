@@ -1,0 +1,6 @@
+{
+  "intended_root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "Replace the healthy customer-history composite index with a created_at-only B-tree index so the recent-orders query preserves results but has to scan far more rows before it can satisfy the customer filter and LIMIT."
+}

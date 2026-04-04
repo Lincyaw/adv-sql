@@ -1,0 +1,10 @@
+{
+  "repair": {
+    "description": "Recreate the missing composite lineitem join/filter index.",
+    "kind": "schema"
+  },
+  "root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "The supporting lineitem orderkey and shipdate access path is missing, so PostgreSQL falls back to a scan-heavy join path."
+}

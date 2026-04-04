@@ -1,0 +1,7 @@
+{
+  "root_causes": [
+    "missing_suitable_composite_index"
+  ],
+  "summary": "The degraded plan stopped using idx_orders_customer_created_at and fell back to a sequential scan on orders for customer_id = 42, which indicates the supporting composite index is missing or unavailable. Restoring the index should return the query to the baseline bitmap index plan.",
+  "fix_sql": "diagnoser/fix.sql"
+}

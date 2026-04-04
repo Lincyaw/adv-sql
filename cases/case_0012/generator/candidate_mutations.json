@@ -1,0 +1,38 @@
+{
+  "notes": "Selected template_data_skew_q3 from case_0008 for baseline tpch_sf0_1_pg because it increases estimated user impact to 0.80 while lowering estimated diagnosis accuracy to 0.25.",
+  "proposal": {
+    "atom": "data_skew_hotspot",
+    "autoresearch_source_case_id": "case_0008",
+    "autoresearch_template_id": "template_data_skew_q3",
+    "baseline_id": "tpch_sf0_1_pg",
+    "case_id": "case_0008",
+    "estimated_accuracy_prior": 0.25,
+    "estimated_impact_prior": 0.8,
+    "expected_effect": "The fixed Q3 customer filter stops being selective, so the query has to join and aggregate a much larger orders and lineitem slice.",
+    "mutation_type": "data_only",
+    "summary": "Skew the customer segment distribution so HOUSEHOLD becomes the dominant hotspot slice for TPC-H Q3.",
+    "target_query_id": "q3_shipping_priority"
+  },
+  "references": [
+    {
+      "body": "# Research Notes\n\n- Baseline query: `q3_shipping_priority` is the repository's fixed TPC-H Q3 instantiation. Source: [/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/queries/q3.sql](/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/queries/q3.sql)\n- Baseline access paths for Q3 include `customer(c_mktsegment, c_custkey)`, `orders(o_custkey, o_orderdate, o_orderkey)`, and `lineitem(l_orderkey, l_shipdate)`. Source: [/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/sql/indexes.sql](/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/sql/indexes.sql)\n- The baseline `customer.tbl` has 15,000 rows, and the segment distribution is close to even at roughly 3,000 rows per segment, so `HOUSEHOLD` starts as only about one fifth of the customer table. Source: [/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/.cache/sf0_1_clean/customer.tbl](/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/.cache/sf0_1_clean/customer.tbl)\n- The baseline `orders.tbl` and `lineitem.tbl` sizes are 150,000 and 600,572 rows, respectively, so a segment hotspot can amplify work quickly once the query stops being selective. Sources: [/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/.cache/sf0_1_clean/orders.tbl](/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/.cache/sf0_1_clean/orders.tbl), [/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/.cache/sf0_1_clean/lineitem.tbl](/home/ddq/AoyangSpace/adv-sql/baselines/tpch_sf0_1_pg/.cache/sf0_1_clean/lineitem.tbl)\n- PostgreSQL's planner relies on collected statistics, and `ANALYZE` refreshes those statistics after the data reshaping. Sources: https://www.postgresql.org/docs/current/planner-stats.html, https://www.postgresql.org/docs/current/sql-analyze.html\n- TPC-H is a decision-support benchmark with fixed query variants, which makes Q3 a good candidate for a pure data-distribution case. Source: https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-h_v3.0.1.pdf",
+      "title": "q3_data_skew_hotspot"
+    }
+  ],
+  "scenario": {
+    "case": {
+      "atom": "data_skew_hotspot",
+      "description": "Pure data-skew case: HOUSEHOLD becomes the dominant customer segment, turning the fixed TPC-H Q3 slice into a hotspot.",
+      "expected_root_causes": [
+        "data_skew_hotspot"
+      ],
+      "kind": "pure",
+      "target_query_id": "q3_shipping_priority",
+      "target_root_causes": [
+        "data_skew_hotspot"
+      ]
+    },
+    "mutate_sql": "update customer\nset c_mktsegment = case\n    when c_custkey <= 14250 then 'HOUSEHOLD'\n    when c_custkey % 4 = 0 then 'AUTOMOBILE'\n    when c_custkey % 4 = 1 then 'BUILDING'\n    when c_custkey % 4 = 2 then 'FURNITURE'\n    else 'MACHINERY'\nend;\n\nvacuum full customer;\nanalyze customer;",
+    "workload_sql": "select\n    l_orderkey,\n    sum(l_extendedprice * (1 - l_discount)) as revenue,\n    o_orderdate,\n    o_shippriority\nfrom\n    customer,\n    orders,\n    lineitem\nwhere\n    c_mktsegment = 'HOUSEHOLD'\n    and c_custkey = o_custkey\n    and l_orderkey = o_orderkey\n    and o_orderdate < date '1995-03-03'\n    and l_shipdate > date '1995-03-03'\ngroup by\n    l_orderkey,\n    o_orderdate,\n    o_shippriority\norder by\n    revenue desc,\n    o_orderdate\nlimit 10;"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "case_id": "case_0007",
+  "engine": "postgresql",
+  "target_query_id": "q6_discounted_revenue",
+  "expected_root_causes": [
+    "stale_statistics"
+  ],
+  "target_root_causes": [
+    "stale_statistics"
+  ],
+  "atom": "stale_statistics",
+  "kind": "pure",
+  "description": "TPC-H Q6 with stale lineitem statistics after a bulk load of matching rows that is never re-analyzed."
+}

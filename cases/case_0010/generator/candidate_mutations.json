@@ -1,0 +1,37 @@
+{
+  "notes": "Selected template_missing_index_q3 from case_0006 for baseline tpch_sf0_1_pg because it increases estimated user impact to 0.35 while lowering estimated diagnosis accuracy to 0.95.",
+  "proposal": {
+    "autoresearch_source_case_id": "case_0006",
+    "autoresearch_template_id": "template_missing_index_q3",
+    "baseline_id": "tpch_sf0_1_pg",
+    "case_id": "case_0006",
+    "estimated_accuracy_prior": 0.95,
+    "estimated_impact_prior": 0.35,
+    "expected_behavior": "Preserve TPC-H Q3 semantics while slowing the query by removing one supporting composite join/access path.",
+    "intended_root_causes": [
+      "missing_suitable_composite_index"
+    ],
+    "mutation_strategy": "Drop the lineitem composite index that supports the orderkey join plus shipdate filter.",
+    "target_query_id": "q3_shipping_priority"
+  },
+  "references": [
+    {
+      "body": "# Research Notes\n\n- Baseline query: `q3_shipping_priority` is the TPC-H Q3 shipping-priority revenue query with fixed literals. Source: [/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/queries/q3.sql](/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/queries/q3.sql)\n- Healthy baseline indexes include three composite access paths relevant to Q3: `customer(c_mktsegment, c_custkey)`, `orders(o_custkey, o_orderdate, o_orderkey)`, and `lineitem(l_orderkey, l_shipdate)`. Source: [/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/sql/indexes.sql](/tmp/adv_sql_role_views_case_0006/generator/baselines/tpch_sf0_1_pg/sql/indexes.sql)\n- The chosen pure atom is `missing_suitable_composite_index`, so the mutation should remove only one supporting composite path and leave query semantics unchanged. Source: [/tmp/adv_sql_role_views_case_0006/generator/knowledge/generator/atomic_root_causes.md](/tmp/adv_sql_role_views_case_0006/generator/knowledge/generator/atomic_root_causes.md)\n- The most direct single-path loss is `idx_lineitem_orderkey_shipdate`, which covers the join key and the shipdate predicate together. Dropping it should force a weaker lineitem access strategy while preserving the SQL result.",
+      "title": "q3_missing_suitable_composite_index"
+    }
+  ],
+  "scenario": {
+    "case": {
+      "description": "TPC-H Q3 with one supporting composite lineitem index removed.",
+      "expected_root_causes": [
+        "missing_suitable_composite_index"
+      ],
+      "target_query_id": "q3_shipping_priority",
+      "target_root_causes": [
+        "missing_suitable_composite_index"
+      ]
+    },
+    "mutate_sql": "drop index if exists idx_lineitem_orderkey_shipdate;",
+    "workload_sql": "select\n    l_orderkey,\n    sum(l_extendedprice * (1 - l_discount)) as revenue,\n    o_orderdate,\n    o_shippriority\nfrom\n    customer,\n    orders,\n    lineitem\nwhere\n    c_mktsegment = 'HOUSEHOLD'\n    and c_custkey = o_custkey\n    and l_orderkey = o_orderkey\n    and o_orderdate < date '1995-03-03'\n    and l_shipdate > date '1995-03-03'\ngroup by\n    l_orderkey,\n    o_orderdate,\n    o_shippriority\norder by\n    revenue desc,\n    o_orderdate\nlimit 10;"
+  }
+}

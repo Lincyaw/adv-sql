@@ -1,0 +1,19 @@
+{
+  "canonical_predicted_root_causes": [
+    "non_sargable_predicate"
+  ],
+  "canonical_truth_root_causes": [
+    "non_sargable_predicate"
+  ],
+  "case_id": "case_0009",
+  "diagnosis_pass": true,
+  "predicted_root_causes": [
+    "implicit_timestamp_cast_on_shipdate"
+  ],
+  "relevance": "family_match",
+  "repair_pass": true,
+  "summary": "The degraded plan casts `lineitem.l_shipdate` to timestamp in the filter, which prevents use of `idx_lineitem_shipdate_discount_quantity` and forces a parallel sequential scan.",
+  "truth_root_causes": [
+    "non_sargable_predicate"
+  ]
+}

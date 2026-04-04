@@ -1,0 +1,23 @@
+=== BASELINE EXPLAIN ===
+                                                                                                                              QUERY PLAN                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=15145.04..15145.05 rows=1 width=32)
+   Output: sum((l_extendedprice * l_discount))
+   ->  Bitmap Heap Scan on public.lineitem  (cost=3067.29..15085.40 rows=11928 width=12)
+         Output: l_orderkey, l_partkey, l_suppkey, l_linenumber, l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate, l_commitdate, l_receiptdate, l_shipinstruct, l_shipmode, l_comment
+         Recheck Cond: ((lineitem.l_shipdate >= '1996-01-01'::date) AND (lineitem.l_shipdate < '1997-01-01 00:00:00'::timestamp without time zone) AND (lineitem.l_discount >= 0.07) AND (lineitem.l_discount <= 0.09) AND (lineitem.l_quantity < '25'::numeric))
+         ->  Bitmap Index Scan on idx_lineitem_shipdate_discount_quantity  (cost=0.00..3064.31 rows=11928 width=0)
+               Index Cond: ((lineitem.l_shipdate >= '1996-01-01'::date) AND (lineitem.l_shipdate < '1997-01-01 00:00:00'::timestamp without time zone) AND (lineitem.l_discount >= 0.07) AND (lineitem.l_discount <= 0.09) AND (lineitem.l_quantity < '25'::numeric))
+(7 rows)
+
+=== DEGRADED EXPLAIN ===
+                                                                                                                              QUERY PLAN                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=22491.43..22491.44 rows=1 width=32)
+   Output: sum((l_extendedprice * l_discount))
+   ->  Bitmap Heap Scan on public.lineitem  (cost=4903.35..22404.58 rows=17370 width=12)
+         Output: l_orderkey, l_partkey, l_suppkey, l_linenumber, l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate, l_commitdate, l_receiptdate, l_shipinstruct, l_shipmode, l_comment
+         Recheck Cond: ((lineitem.l_shipdate >= '1996-01-01'::date) AND (lineitem.l_shipdate < '1997-01-01 00:00:00'::timestamp without time zone) AND (lineitem.l_discount >= 0.07) AND (lineitem.l_discount <= 0.09) AND (lineitem.l_quantity < '25'::numeric))
+         ->  Bitmap Index Scan on idx_lineitem_shipdate_discount_quantity  (cost=0.00..4899.01 rows=17370 width=0)
+               Index Cond: ((lineitem.l_shipdate >= '1996-01-01'::date) AND (lineitem.l_shipdate < '1997-01-01 00:00:00'::timestamp without time zone) AND (lineitem.l_discount >= 0.07) AND (lineitem.l_discount <= 0.09) AND (lineitem.l_quantity < '25'::numeric))
+(7 rows)

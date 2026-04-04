@@ -1,0 +1,7 @@
+{
+  "baseline_id": "tpch_sf0_1_pg",
+  "campaign_id": "tpch_autoresearch_claude_smoke",
+  "created_at": "2026-04-04T01:00:53.855493+00:00",
+  "engine": "postgresql",
+  "status": "active"
+}
